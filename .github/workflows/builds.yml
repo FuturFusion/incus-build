@@ -40,7 +40,7 @@ jobs:
       # Linux Containers projects
       DISTROBUILDER_TAG: "distrobuilder-3.2"
       INCUS_COMPOSE_TAG: "v1.3.5"
-      INCUS_BRANCH: "stable-7.0"
+      INCUS_BRANCH: "stable-7.0-ff"
       INCUS_VERSION: "v7.0.2"
       INCUS_UI_CANONICAL_TAG: "incus-0.23.1.2"
       LXCFS_TAG: "v7.0.0"
@@ -338,7 +338,7 @@ jobs:
 
           # Adjust the reported version number to indicate what commit was built.
           HASH=$(git rev-parse --short HEAD)
-          sed -i -E "s/ = \"[0-9]\\.0\\.[0-9]+/&+git${HASH}/" internal/version/flex.go
+          sed -i -E "s/ = \"[0-9]\\.0\\.[0-9]+/&+git${HASH}-ff/" internal/version/flex.go
 
           go build -o "/opt/incus/bin/fuidshift" github.com/lxc/incus/v7/cmd/fuidshift
           go build -o "/opt/incus/bin/incus" github.com/lxc/incus/v7/cmd/incus
