@@ -386,7 +386,11 @@ jobs:
           mkdir -p /opt/incus/share/locale
           cp po/*.mo /opt/incus/share/locale/
 
-          make doc
+          # linkify-it-py 3.0.0 removed LinkifyIt.pretest(), which markdown-it-py
+          # calls, and the Incus doc requirements do not cap its version.
+          echo "linkify-it-py<3" > /build/pip-constraints.txt
+          PIP_CONSTRAINT=/build/pip-constraints.txt make doc
+
           cp -R doc/html /opt/incus/doc
 
           mkdir -p /opt/incus/share/completions/
